@@ -7,8 +7,8 @@
     "joined": "public/data/energy-daily-joined.csv"
   },
   "record": {
-    "exported_at_utc": "2026-12-03T13:20:09Z",
-    "exported_at_local": "2026-12-03T06:20:09-07:00",
+    "exported_at_utc": "2026-12-04T13:28:45Z",
+    "exported_at_local": "2026-12-04T06:28:45-07:00",
     "last_day": "2026-11-29",
     "age_days": 0,
     "state": "current"

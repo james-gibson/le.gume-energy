@@ -83,8 +83,9 @@ disagrees with the ledger.
 
 `npm run rules` is the parent-rule catch-up check, and the workflow runs it on every cycle, so a
 tightened rule in `le.gume` reaches this seed on the next publish rather than whenever someone
-remembers. The published state is the state at build time: a rotation recorded after a build is
-published by the next build, which is CI's.
+remembers. `npm run sync` re-vendors `upstream/rules.md` when it reports the seed is behind; the
+vendored file is committed, because the build may not read the network. The published state is the
+state at build time: a rotation recorded after a build is published by the next build, which is CI's.
 
 ## Skills
 

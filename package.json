@@ -19,6 +19,7 @@
     "charts": "node scripts/chart-data.mjs",
     "universes": "node scripts/universe-data.mjs",
     "rules": "node scripts/sync-upstream.mjs --check",
+    "sync": "node scripts/sync-upstream.mjs",
     "rotation": "node scripts/rotation.mjs",
     "overflow": "node scripts/overflow.mjs",
     "intervention": "node scripts/intervention.mjs",

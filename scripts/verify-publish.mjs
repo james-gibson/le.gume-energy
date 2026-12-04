@@ -535,14 +535,51 @@ const rulesFile = await readText('dist/rules.md').catch(() => '')
 if (!rulesFile) {
   fail('rules', 'dist/rules.md is missing — child seeds have nothing to defer to')
 } else {
-  for (let i = 1; i <= 8; i += 1) {
+  for (let i = 1; i <= 10; i += 1) {
     const id = `RULES-${String(i).padStart(2, '0')}`
     if (!rulesFile.includes(`${id}:`)) fail('rules', `dist/rules.md does not define ${id}`)
   }
   if (!/^version: \S+/m.test(rulesFile)) fail('rules', 'dist/rules.md has no version line')
 }
 
-// --- 20. the rotation record is served, and it is the ledger's state --------
+// --- 20. the publish workflow runs on current action runtimes --------------
+// RULES-10. A step pinned to an action major whose runtime is a deprecated Node
+// warns on every run and will eventually stop. Bump this map when GitHub moves
+// the runtime; the rule arrives through `upstream/rules.md`, so the vendored
+// copy and this check move in the same commit.
+const NODE_LTS_ACTION_MAJORS = {
+  checkout: 5,
+  'setup-node': 5,
+  'configure-pages': 6,
+  'upload-pages-artifact': 5,
+  'deploy-pages': 5,
+  'upload-artifact': 6,
+  'download-artifact': 7,
+}
+const workflowDir = '.github/workflows'
+let workflowFiles = []
+try {
+  workflowFiles = (await readdir(workflowDir)).filter((file) => /\.ya?ml$/.test(file))
+} catch {
+  workflowFiles = []
+}
+if (!workflowFiles.length) {
+  fail('workflow', 'no .github/workflows/*.yml — the deploy is not checked in')
+}
+for (const name of workflowFiles) {
+  const workflow = await readText(join(workflowDir, name))
+  for (const match of workflow.matchAll(/uses:\s*actions\/([a-z0-9-]+)@v(\d+)/g)) {
+    const minimum = NODE_LTS_ACTION_MAJORS[match[1]]
+    if (minimum && Number(match[2]) < minimum) {
+      fail(
+        'workflow',
+        `${name}: actions/${match[1]}@v${match[2]} runs on an older Node; use v${minimum} or later (RULES-10)`,
+      )
+    }
+  }
+}
+
+// --- 21. the rotation record is served, and it is the ledger's state --------
 // The seed decides its updates from `upstream/rotations.jsonl`. Publishing that
 // decision is what makes "this seed manages its own updates" checkable rather
 // than asserted, and comparing it here means the page and the ledger cannot
@@ -564,7 +601,7 @@ if (!publishedRotation) {
   if (ledger.gaps.length) fail('rotation', `the id sequence has a gap: ${ledger.gaps.join(', ')}`)
 }
 
-// --- 21. size sanity ------------------------------------------------------
+// --- 22. size sanity ------------------------------------------------------
 const total = (await Promise.all(files.map(async (f) => (await stat(f)).size))).reduce(
   (a, b) => a + b,
   0,

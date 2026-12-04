@@ -20,7 +20,14 @@
  *   1. every painted ink is a declared token (no ink by inheritance),
  *   2. an ink and the ground it sits on clear the token's floor *after* alpha,
  *   3. two marks that touch clear 3:1 against each other, and text anchored
- *      inside a mark clears 4.5:1 against that mark (WCAG 1.4.11 and 1.4.3).
+ *      inside a mark clears 4.5:1 against that mark (WCAG 1.4.11 and 1.4.3),
+ *   4. a figure caption that names a colour names one that figure paints.
+ *
+ * (4) is here because the ratio checks measure ink, and a caption is prose. The
+ * timeline's keyframe dots used to be violet and pink; the palette moved to two
+ * greys and the sentence kept telling the reader to look for colours that are no
+ * longer on the page. That is a defect no ratio can see — the greys are 3.16:1
+ * apart and perfectly legible, and the instruction they carry is false.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -55,6 +62,62 @@ const blend = (fg, bg, alpha) => {
     Math.round(((f >> shift) & 255) * alpha + ((b >> shift) & 255) * (1 - alpha))
   return `#${[16, 8, 0].map((shift) => mix(shift).toString(16).padStart(2, '0')).join('')}`
 }
+
+/**
+ * The hue a reader would name an ink, coarsely enough that a caption can be
+ * checked against it.
+ *
+ * This is not a second palette and it does not price anything — it only answers
+ * "is there any ink in this figure that a person could call pink". An ink below
+ * the chroma threshold carries no hue at all, which is the whole point of a
+ * monochrome palette: white, grey and black are the only words that can be true
+ * of it. The arcs overlap on purpose (a lit magenta is also a violet), because a
+ * wrong claim is "nothing here is pink", not "this pink is mauve".
+ */
+const chroma = (hex) => {
+  const n = parseInt(hex.replace('#', ''), 16)
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255)
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const delta = max - min
+  if (!delta) return { hue: null, saturation: 0, value: max }
+  let hue
+  if (max === r) hue = 60 * (((g - b) / delta) % 6)
+  else if (max === g) hue = 60 * ((b - r) / delta + 2)
+  else hue = 60 * ((r - g) / delta + 4)
+  return { hue: (hue + 360) % 360, saturation: delta / max, value: max }
+}
+
+const HUE_WORDS = [
+  ['red', 348, 20],
+  ['orange', 20, 45],
+  ['amber', 35, 55],
+  ['yellow', 50, 70],
+  ['green', 70, 165],
+  ['teal', 165, 190],
+  ['cyan', 180, 200],
+  ['blue', 200, 255],
+  ['indigo', 230, 275],
+  ['violet', 260, 330],
+  ['purple', 270, 330],
+  ['magenta', 290, 345],
+  ['pink', 290, 355],
+]
+
+/** Below this saturation an ink is a grey, and no hue word is true of it. */
+const ACHROMATIC = 0.12
+
+const colourWords = (hex) => {
+  const { hue, saturation, value } = chroma(hex)
+  if (hue === null || saturation < ACHROMATIC) {
+    return ['grey', ...(value < 0.25 ? ['black'] : []), ...(value > 0.94 ? ['white'] : [])]
+  }
+  return HUE_WORDS.filter(([, from, to]) =>
+    from <= to ? hue >= from && hue <= to : hue >= from || hue <= to,
+  ).map(([word]) => word)
+}
+
+const NAMED_COLOURS = new RegExp(`\\b(${['grey', 'gray', 'black', 'white', ...HUE_WORDS.map(([word]) => word)].join('|')})\\b`, 'gi')
 
 const palette = JSON.parse(readFileSync('src/lib/palette.json', 'utf8'))
 const tokens = new Map(palette.tokens.map((token) => [token.name, token]))
@@ -371,6 +434,47 @@ for (const file of walk('dist')) {
   }
 }
 
+// --- 4. a caption that names a colour names one the figure paints ----------
+// The chart is measured; the sentence under it is a claim about the chart, and
+// it drifts in silence because prose has no ratio. A figure paints its words
+// with the same tokens as its marks, so the vocabulary a caption is allowed to
+// use is derived from the inks that figure actually declares: two greys may be
+// called grey, and nothing there may be called violet.
+let captions = 0
+for (const file of walk('dist')) {
+  if (!file.endsWith('.html')) continue
+  const page = readFileSync(file, 'utf8')
+  const rel = relative('dist', file)
+
+  for (const figure of page.matchAll(/<figure\b[\s\S]*?<\/figure>/g)) {
+    const caption = /<figcaption\b[\s\S]*?<\/figcaption>/.exec(figure[0])
+    if (!caption) continue
+    captions += 1
+
+    const prose = caption[0]
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, ' ')
+    const named = new Set([...prose.matchAll(NAMED_COLOURS)].map(([word]) => word.toLowerCase().replace('gray', 'grey')))
+    if (!named.size) continue
+
+    const painted = new Set()
+    for (const declaration of figure[0].matchAll(/class="([^"]*)"/g)) {
+      for (const ink of tokenIn(declaration[1])) {
+        const hex = hexOf(ink.name)
+        if (hex) for (const word of colourWords(hex)) painted.add(word)
+      }
+    }
+
+    for (const word of named) {
+      if (painted.has(word)) continue
+      fail(
+        `${rel}: the caption says "${word}" but nothing in that figure paints it` +
+          (painted.size ? ` — it paints ${[...painted].sort().join(', ')}` : ''),
+      )
+    }
+  }
+}
+
 if (failures) {
   const sorted = [...findings.entries()].sort((a, b) => b[1].count - a[1].count)
   for (const [message, { count }] of sorted.slice(0, 24)) {
@@ -382,7 +486,7 @@ if (failures) {
 }
 
 console.log(
-  `contrast: ${palette.pairs.length} declared pairs, ${series.length} series ink(s) and ${painted} painted element(s) pass` +
+  `contrast: ${palette.pairs.length} declared pairs, ${series.length} series ink(s), ${painted} painted element(s) and ${captions} figure caption(s) pass` +
     (Number.isFinite(worst.ratio) ? ` · tightest ${worst.ratio.toFixed(2)}:1 (${worst.label})` : ''),
 )
 

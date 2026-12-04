@@ -32,3 +32,5 @@
 {"event":"rotation","rotation":"r000016","isotope":"ups","subject":"2026-11-16 ups failures","gates":["build","doom","a11y","contrast","overflow","guard","smoke"],"at":"2026-11-17T00:28:53.491Z"}
 {"event":"open","isotope":"rules","note":"748e35f -> 7335362, RULES-10: current action runtimes","at":"2026-12-04T21:33:01.797Z"}
 {"event":"rotation","rotation":"r000017","isotope":"rules","subject":"2026-12-04 rules catch-up","gates":["build","doom","a11y","contrast","overflow","freshness","guard","smoke"],"at":"2026-12-04T21:33:01.966Z"}
+{"event":"open","isotope":"contrast","note":"the timeline caption names two greys, not pink and violet","at":"2026-12-04T21:39:09.294Z"}
+{"event":"rotation","rotation":"r000018","isotope":"contrast","subject":"2026-12-04 caption ink","gates":["build","doom","a11y","contrast","overflow","freshness","guard","smoke"],"at":"2026-12-04T21:39:09.446Z"}

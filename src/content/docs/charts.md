@@ -2,7 +2,7 @@
 title: How the charts are built
 description: A build-time summary, hand-drawn SVG, and no chart library at runtime.
 order: 7
-updated: 2026-11-13
+updated: 2026-12-04
 tags: charts, svg, build
 seeds: starter, agent-operations
 ---
@@ -145,7 +145,16 @@ that class and that element actually carry, and then fails the build when:
 1. a painted element names no declared ink, including one inherited from a wrapper;
 2. an ink and its ground fall below the token's floor **after** alpha — the rule that caught
    `text-muted/70` at 2.92:1 on every chart axis;
-3. two marks that touch are closer than 3:1, or text sits on a mark below 4.5:1.
+3. two marks that touch are closer than 3:1, or text sits on a mark below 4.5:1;
+4. a figure caption names a colour the figure does not paint.
+
+The fourth is the one a monochrome palette needs. The timeline's keyframe dots were violet and
+pink in the parent's palette; this seed paints them in two greys, and the caption went on telling
+the reader to look for violet and pink. No ratio can see that: the greys are 3.16:1 apart and each
+is legible, so the ink passes and the instruction is false. The check reads the `<figcaption>`
+inside each figure, resolves every class the figure declares to a hue, and fails a caption that
+uses a colour word no ink in that figure can be. The vocabulary is the hue words the palette can be
+named in — a figure of greys may be called grey or black, and nothing in it may be called violet.
 
 `opacity` is how ink escapes a palette. The rule is not "never use it" — it is that a diluted ink is
 a *different* colour, and one the palette never measured, so it has to be declared as its own token

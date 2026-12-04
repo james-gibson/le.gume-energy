@@ -125,8 +125,8 @@ export function Universes() {
         <figcaption>
           <h2 className="text-lg font-semibold tracking-tight text-body">Timeline</h2>
           <p className="mt-1 text-sm text-muted">
-            Yearly segments are bars; the line above carries every keyframe. Violet dots are
-            analysis events, pink dots are record milestones.
+            Yearly segments are bars; the line above carries every keyframe. Analysis events are the
+            lighter grey dots; record milestones are the darker ones.
           </p>
         </figcaption>
         <div className="mt-4">

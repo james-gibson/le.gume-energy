@@ -59,9 +59,9 @@
         "record": {
           "epochId": "record",
           "start": "2023-08-14T00:00:00Z",
-          "end": "2026-11-30T00:00:00Z",
+          "end": "2026-12-05T00:00:00Z",
           "start_ns": "1691971200000000000",
-          "end_ns": "1795996800000000000",
+          "end_ns": "1796428800000000000",
           "precision": 86400000000000,
           "description": "The published record, first to last day."
         }
@@ -72,9 +72,9 @@
     "record": {
       "epochId": "record",
       "start": "2023-08-14T00:00:00Z",
-      "end": "2026-11-30T00:00:00Z",
+      "end": "2026-12-05T00:00:00Z",
       "start_ns": "1691971200000000000",
-      "end_ns": "1795996800000000000",
+      "end_ns": "1796428800000000000",
       "precision": 86400000000000,
       "description": "The published record, first to last day."
     }
@@ -114,12 +114,12 @@
       {
         "id": "year-2026",
         "start": "2026-01-01T00:00:00Z",
-        "end": "2026-11-30T00:00:00Z",
+        "end": "2026-12-05T00:00:00Z",
         "start_ns": "1767225600000000000",
-        "end_ns": "1795996800000000000",
+        "end_ns": "1796428800000000000",
         "type": "phase",
         "status": "active",
-        "description": "333 days, 8123.1 kWh"
+        "description": "338 days, 8164.2 kWh"
       }
     ],
     "keyframes": [
@@ -614,23 +614,9 @@
         "description": "recovered on 2026-10-27 from -0.161 to 0.092 after 1 negative clear day(s)"
       },
       {
-        "id": "utility-window-end",
-        "timestamp": "2026-11-22T12:00:00Z",
-        "timestamp_ns": "1795348800000000000",
-        "significance": 0.6,
-        "tags": [
-          "utility",
-          "window"
-        ],
-        "type": "milestone",
-        "precision": 86400000000000,
-        "certainty": 1,
-        "description": "Latest utility day: 2026-11-22"
-      },
-      {
         "id": "record-end",
-        "timestamp": "2026-11-29T12:00:00Z",
-        "timestamp_ns": "1795953600000000000",
+        "timestamp": "2026-12-04T12:00:00Z",
+        "timestamp_ns": "1796385600000000000",
         "significance": 0.4,
         "tags": [
           "coverage",
@@ -639,7 +625,21 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "Last day in the record: 2026-11-29"
+        "description": "Last day in the record: 2026-12-04"
+      },
+      {
+        "id": "utility-window-end",
+        "timestamp": "2026-12-04T12:00:00Z",
+        "timestamp_ns": "1796385600000000000",
+        "significance": 0.6,
+        "tags": [
+          "utility",
+          "window"
+        ],
+        "type": "milestone",
+        "precision": 86400000000000,
+        "certainty": 1,
+        "description": "Latest utility day: 2026-12-04"
       }
     ],
     "windows": {
@@ -657,20 +657,20 @@
     "granularity": "15 minutes, hourly, daily, monthly, yearly",
     "coverage": {
       "solar_production": {
-        "daily_rows": 1204,
-        "daily_with_analysis": 1204,
+        "daily_rows": 1209,
+        "daily_with_analysis": 1209,
         "analysis_production_mismatches": 0,
         "analysis_latest_day_excluded": false,
         "interval_files_are_sparse": "SolarEdge returns only intervals with production, so a day may hold far fewer than 96 fifteen-minute or 24 hourly rows.",
         "first_local": "2023-08-14",
-        "last_local": "2026-11-29"
+        "last_local": "2026-12-04"
       },
       "grid_usage": {
-        "daily_rows": 363,
+        "daily_rows": 399,
         "first_local": "2025-05-01",
-        "last_local": "2026-11-22"
+        "last_local": "2026-12-04"
       },
-      "joined_days": 1204
+      "joined_days": 1209
     },
     "system": {
       "peak_power_kwp": 7,

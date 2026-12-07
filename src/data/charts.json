@@ -7,8 +7,8 @@
     "joined": "public/data/energy-daily-joined.csv"
   },
   "record": {
-    "exported_at_utc": "2026-12-06T13:20:10Z",
-    "exported_at_local": "2026-12-06T06:20:10-07:00",
+    "exported_at_utc": "2026-12-07T13:20:09Z",
+    "exported_at_local": "2026-12-07T06:20:09-07:00",
     "last_day": "2026-12-06",
     "age_days": 0,
     "state": "current"
@@ -186,7 +186,7 @@
     },
     {
       "m": "2026-12",
-      "kwh": 29.82
+      "kwh": 30.01
     }
   ],
   "residuals": [
@@ -3045,15 +3045,15 @@
         "d": "2026-12-05",
         "kwh": 2.65,
         "clear": false,
-        "residual": -0.3355,
+        "residual": -0.2874,
         "draw": null,
         "export": null
       },
       {
         "d": "2026-12-06",
-        "kwh": 0,
+        "kwh": 0.19,
         "clear": false,
-        "residual": null,
+        "residual": -0.5408,
         "draw": null,
         "export": null
       }
@@ -5578,10 +5578,10 @@
       "to": "2026-12-06",
       "days": 30,
       "clear": 12,
-      "mean_kwh": 11.62,
+      "mean_kwh": 11.63,
       "residual": 0.005,
       "self_ratio": 0.4393,
-      "export_share": 0.5914,
+      "export_share": 0.5911,
       "grid_days": 28
     },
     "previous": {

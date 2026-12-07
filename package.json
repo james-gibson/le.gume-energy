@@ -8,7 +8,7 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/universe-data.mjs && node scripts/chart-data.mjs && tsc --noEmit && vite build && node scripts/deck.mjs && vite build --ssr scripts/prerender.tsx --outDir .prerender --emptyOutDir && node .prerender/prerender.js && node scripts/postbuild.mjs && node scripts/doomlint.mjs dist --fail-on high && node scripts/a11y.mjs dist --fail-on high && node scripts/contrast.mjs && node scripts/freshness.mjs --require-stamp dist && node scripts/overflow.mjs && node scripts/verify-publish.mjs",
+    "build": "node scripts/universe-data.mjs && node scripts/chart-data.mjs && tsc --noEmit && vite build && node scripts/deck.mjs && vite build --ssr scripts/prerender.tsx --outDir .prerender --emptyOutDir && node .prerender/prerender.js && node scripts/postbuild.mjs && node scripts/doomlint.mjs dist --fail-on high && node scripts/a11y.mjs dist --fail-on high && node scripts/check-chart-payloads.mjs dist && node scripts/contrast.mjs && node scripts/freshness.mjs --require-stamp dist && node scripts/overflow.mjs && node scripts/verify-publish.mjs",
     "preview": "vite preview",
     "smoke": "vite build --ssr scripts/smoke.tsx --outDir .smoke --emptyOutDir && node .smoke/smoke.js",
     "guard": "node scripts/verify-publish.mjs",
@@ -17,6 +17,8 @@
     "contrast": "node scripts/contrast.mjs",
     "check": "tsc --noEmit",
     "charts": "node scripts/chart-data.mjs",
+    "charts:payloads": "node scripts/check-chart-payloads.mjs dist",
+    "charts:payloads:self-test": "node scripts/check-chart-payloads.mjs --self-test",
     "universes": "node scripts/universe-data.mjs",
     "rules": "node scripts/sync-upstream.mjs --check",
     "sync": "node scripts/sync-upstream.mjs",

@@ -26,6 +26,7 @@ const routes = [
 ]
 
 let failures = 0
+let chartHtml = ''
 
 for (const route of routes) {
   try {
@@ -34,6 +35,7 @@ for (const route of routes) {
         <App />
       </MemoryRouter>,
     )
+    if (route === '/charts') chartHtml = html
     const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/i
       .exec(html)?.[1]
       .replace(/<[^>]+>/g, ' ')
@@ -44,6 +46,26 @@ for (const route of routes) {
   } catch (error) {
     failures += 1
     console.error(`FAIL  ${route.padEnd(34)} ${(error as Error).message}`)
+  }
+}
+
+const chartMarkers = chartHtml.match(/data-chart="/g)?.length ?? 0
+if (chartMarkers !== 21) {
+  failures += 1
+  console.error(`FAIL  /charts                            expected 21 chart tables, found ${chartMarkers}`)
+} else {
+  console.log('  ok  /charts                            21 chart tables')
+}
+
+for (const caption of [
+  'Recent daily production',
+  'Monthly production',
+  'Distribution of clear-day residuals',
+  'Time of use against flat, week by week',
+]) {
+  if (!chartHtml.includes(caption)) {
+    failures += 1
+    console.error(`FAIL  /charts                            missing caption: ${caption}`)
   }
 }
 

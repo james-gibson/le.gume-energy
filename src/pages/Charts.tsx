@@ -670,8 +670,9 @@ function Windows() {
   ]
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" data-chart="windows">
       <table className="w-full text-sm">
+        <caption className="sr-only">Thirty-day comparison</caption>
         <thead>
           <tr className="text-left text-muted">
             <th className="pb-2 font-medium">metric</th>
@@ -703,7 +704,31 @@ function Interventions() {
   const rows = interventions
   if (!rows.length) {
     return (
-      <div className="grid gap-3">
+      <div className="grid gap-3" data-chart="interventions">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <caption className="sr-only">Declared interventions</caption>
+            <thead>
+              <tr className="text-left text-muted">
+                <th className="pb-2 font-medium">when (local)</th>
+                <th className="pb-2 font-medium">circuit</th>
+                <th className="pb-2 font-medium">action</th>
+                <th className="pb-2 text-right font-medium">VA</th>
+                <th className="pb-2 text-right font-medium">W</th>
+                <th className="pb-2 text-right font-medium">Wh</th>
+                <th className="pb-2 text-right font-medium">kWh/day before → after</th>
+                <th className="pb-2 text-right font-medium">residual before → after</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono text-body">
+              <tr className="border-t border-line">
+                <td colSpan={8} className="py-2 text-muted">
+                  None recorded.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="max-w-2xl text-sm leading-7 text-muted">
           None recorded yet. An intervention is a thing a person did — unplugged a freezer, removed a
           standby draw, turned the array off, switched a circuit at the breaker — with whatever was
@@ -726,8 +751,9 @@ function Interventions() {
   const num = (value: number | null, digits = 1) => (value === null ? '—' : value.toFixed(digits))
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" data-chart="interventions">
       <table className="w-full text-sm">
+        <caption className="sr-only">Declared interventions</caption>
         <thead>
           <tr className="text-left text-muted">
             <th className="pb-2 font-medium">when (local)</th>
@@ -1366,6 +1392,393 @@ function Shift() {
   )
 }
 
+type ChartRow = string[]
+
+function DataTable({
+  chart,
+  caption,
+  columns,
+  rows,
+  note,
+}: {
+  chart: string
+  caption: string
+  columns: string[]
+  rows: ChartRow[]
+  note?: string
+}) {
+  return (
+    <details
+      data-chart={chart}
+      className="rounded-xl border border-line-soft bg-surface-2/30"
+    >
+      <summary className="cursor-pointer px-4 py-3 font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+        Data table · {caption}
+      </summary>
+      <div className="border-t border-line-soft px-4 py-3">
+        {note && <p className="mb-3 max-w-3xl text-xs leading-5 text-muted">{note}</p>}
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[36rem] text-left text-xs">
+            <caption className="sr-only">{caption}</caption>
+            <thead>
+              <tr className="text-muted">
+                {columns.map((column) => (
+                  <th key={column} scope="col" className="pb-2 pr-4 font-medium">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="font-mono text-body">
+              {rows.map((row, index) => (
+                <tr key={index} className="border-t border-line-soft">
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex} className="py-1.5 pr-4 align-top">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  )
+}
+
+const fixed = (value: number | null | undefined, digits = 1) =>
+  value === null || value === undefined ? '—' : value.toFixed(digits)
+
+const percent = (value: number | null | undefined, digits = 1) =>
+  value === null || value === undefined ? '—' : `${(value * 100).toFixed(digits)}%`
+
+const money = (value: number | null | undefined, digits = 2) =>
+  value === null || value === undefined ? '—' : `$${value.toFixed(digits)}`
+
+const clock = (value: number) => {
+  const hour = Math.floor(value)
+  const minute = Math.round((value - hour) * 60)
+  return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+}
+
+function ChartPayloads() {
+  const recent = charts.recent
+  const changes = charts.changes
+  const monthly = charts.monthly
+  const yearly = charts.yearly
+  const diurnal = charts.diurnal
+  const tou = charts.tou
+  const residuals = charts.residuals
+  const curve = charts.curve
+  const self = charts.self
+  const balance = charts.balance
+  const touDays = charts.touDays
+  const pricing = charts.pricing
+  const used = charts.usedVsExported
+  const breakeven = charts.breakeven
+  const payback = charts.payback
+  const shift = charts.eveningShift
+
+  const histValues = residuals.map((row) => row.r)
+  const histStep = 0.02
+  const histLo = Math.floor(Math.min(...histValues) / histStep) * histStep
+  const histHi = Math.ceil(Math.max(...histValues) / histStep) * histStep
+  const histCount = Math.max(1, Math.round((histHi - histLo) / histStep))
+  const histBins = Array.from({ length: histCount }, (_, i) => ({
+    from: histLo + i * histStep,
+    to: histLo + (i + 1) * histStep,
+    days: 0,
+  }))
+  for (const value of histValues) {
+    const index = Math.min(histCount - 1, Math.max(0, Math.floor((value - histLo) / histStep)))
+    const bin = histBins[index]
+    if (bin) bin.days += 1
+  }
+  const histWithin = histValues.filter((value) => Math.abs(value) <= 0.02).length
+
+  const pricingGroups = [
+    { label: 'billed winter, 30 d', ...pricing.observed },
+    ...pricing.seasonal.map((row) => ({
+      label: `${row.season}, metered ${row.days} d`,
+      ...row,
+    })),
+  ]
+
+  return (
+    <section className="mt-14" aria-labelledby="chart-data">
+      <h2 id="chart-data" className="text-xl font-semibold tracking-tight text-body">
+        Data tables
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-7 text-muted">
+        One table per chart, drawn from the same rows as the SVG. The interventions and the
+        three-window comparison are already tables above. These are the numbers the page is
+        making, not a second rendering of the picture.
+      </p>
+
+      <div className="mt-6 grid gap-3">
+        <DataTable
+          chart="recent"
+          caption={`Recent daily production — ${recent.days} days to ${recent.to}`}
+          note={`Recorded events: ${recent.events.map((event) => `${event.start} → ${event.end}: ${event.kind}`).join('; ')}`}
+          columns={['Date', 'Production kWh', 'Clear day', 'Residual', 'Grid draw kWh', 'Export kWh']}
+          rows={recent.series.map((row) => [
+            row.d,
+            fixed(row.kwh),
+            row.clear ? 'yes' : 'no',
+            fixed(row.residual, 3),
+            fixed(row.draw),
+            fixed(row.export),
+          ])}
+        />
+
+        <DataTable
+          chart="changes"
+          caption="Before and after each recorded change"
+          columns={['Start', 'End', 'Kind', 'Magnitude', 'Residual before', 'Residual after']}
+          rows={changes.map((row) => [
+            row.start,
+            row.end,
+            row.kind,
+            fixed(row.magnitude, 3),
+            fixed(row.before, 3),
+            fixed(row.after, 3),
+          ])}
+        />
+
+        <DataTable
+          chart="monthly"
+          caption="Monthly production"
+          columns={['Month', 'Production kWh']}
+          rows={monthly.map((row) => [row.m, fixed(row.kwh)])}
+        />
+
+        <DataTable
+          chart="yearly"
+          caption="Calendar-year production"
+          columns={['Year', 'Production MWh']}
+          rows={yearly.map((row) => [row.year, fixed(row.mwh, 2)])}
+        />
+
+        <DataTable
+          chart="diurnal"
+          caption={`Mean production by hour — ${diurnal.days.summer} summer days, ${diurnal.days.winter} winter days`}
+          columns={['Hour', 'Summer kW', 'Winter kW']}
+          rows={diurnal.hours.map((row) => [clock(row.h), fixed(row.summer, 3), fixed(row.winter, 3)])}
+        />
+
+        <DataTable
+          chart="tou"
+          caption="Generation and grid import by hour"
+          note={`${tou.window.days} days, ${tou.window.from} → ${tou.window.to}. Import is zero when the meter is running backwards, not when the row is missing.`}
+          columns={['Hour', 'Generation kW', 'Grid import kW']}
+          rows={tou.hours.map((row) => [clock(row.h), fixed(row.generated, 3), fixed(row.imported, 3)])}
+        />
+
+        <DataTable
+          chart="residuals"
+          caption="Clear-day residual"
+          columns={['Date', 'Residual']}
+          rows={residuals.map((row) => [row.d, fixed(row.r, 4)])}
+        />
+
+        <DataTable
+          chart="histogram"
+          caption="Distribution of clear-day residuals"
+          note={`${histWithin} of ${histValues.length} clear days are within ±0.02.`}
+          columns={['Bin start', 'Bin end', 'Days']}
+          rows={histBins.map((bin) => [fixed(bin.from, 2), fixed(bin.to, 2), String(bin.days)])}
+        />
+
+        <DataTable
+          chart="curve"
+          caption={`Fifteen-minute production — ${curve.date}`}
+          note="The intervals are sparse: SolarEdge returns production, not a full day of zeros."
+          columns={['Time', 'Production kW']}
+          rows={curve.points.map((row) => [clock(row.t), fixed(row.kw, 4)])}
+        />
+
+        <DataTable
+          chart="self"
+          caption="Daily self-consumption over the utility window"
+          columns={['Date', 'Self-consumed', 'Production kWh', 'Export kWh']}
+          rows={self.map((row) => [
+            row.d,
+            percent(row.ratio, 1),
+            fixed(row.production),
+            fixed(row.export),
+          ])}
+        />
+
+        <DataTable
+          chart="balance"
+          caption="Where monthly production goes"
+          columns={['Month', 'Production kWh', 'Self-consumed kWh', 'Exported kWh', 'Grid draw kWh']}
+          rows={balance.map((row) => [
+            row.m,
+            fixed(row.production),
+            fixed(row.self),
+            fixed(row.export),
+            fixed(row.consumption),
+          ])}
+        />
+
+        <DataTable
+          chart="touDays"
+          caption={`Peak and off-peak by day — ${touDays.from} → ${touDays.to}`}
+          note={`${touDays.totals.on.toFixed(0)} kWh on-peak against ${touDays.totals.off.toFixed(0)} kWh off-peak.`}
+          columns={['Date', 'On-peak kWh', 'Off-peak kWh']}
+          rows={touDays.days.map((row) => [row.d, fixed(row.on, 2), fixed(row.off, 2)])}
+        />
+
+        <DataTable
+          chart="pricing"
+          caption="Time of use against the flat rate"
+          note={`Usage only; the $${pricing.excluded.service_facility_month_usd.toFixed(2)} service charge and riders are excluded.`}
+          columns={['Window', 'Days', 'On-peak kWh', 'Off-peak kWh', 'Flat $', 'TOU $', 'Δ TOU − flat']}
+          rows={pricingGroups.map((row) => [
+            row.label,
+            String(row.days),
+            fixed(row.on),
+            fixed(row.off),
+            fixed(row.flat, 2),
+            fixed(row.tou, 2),
+            fixed(row.delta, 2),
+          ])}
+        />
+
+        <DataTable
+          chart="spread"
+          caption="Value of moving one peak kilowatt hour"
+          note="A ceiling on arbitrage, not a battery return: no round-trip loss, power limit, or full days."
+          columns={['Season', 'Value ¢/kWh', 'On-peak kWh', 'Saved $']}
+          rows={[
+            [
+              'winter',
+              fixed(pricing.spread.winter * 100, 2),
+              fixed(pricing.storage.winter_on_peak_kwh),
+              money(pricing.storage.winter_saved_usd),
+            ],
+            [
+              'summer',
+              fixed(pricing.spread.summer * 100, 2),
+              fixed(pricing.storage.summer_on_peak_kwh),
+              money(pricing.storage.summer_saved_usd),
+            ],
+          ]}
+        />
+
+        <DataTable
+          chart="netbill"
+          caption="Solar credit and the net bill"
+          columns={[
+            'Season',
+            'Export kWh',
+            'On-peak share',
+            'Credit flat $',
+            'Credit TOU $',
+            'Net flat $',
+            'Net TOU $',
+            'Δ net TOU − flat',
+          ]}
+          rows={pricing.credit.map((row) => [
+            row.season,
+            fixed(row.total),
+            percent(row.on_peak_share, 0),
+            money(row.credit_flat),
+            money(row.credit_tou),
+            money(row.net_flat),
+            money(row.net_tou),
+            money(row.net_tou - row.net_flat),
+          ])}
+        />
+
+        <DataTable
+          chart="usedVsExported"
+          caption={`Electricity used against exported — ${used.days} days`}
+          note={`${used.totals.used.toLocaleString(undefined, { maximumFractionDigits: 0 })} kWh used, ${used.totals.exported.toFixed(0)} kWh exported, ${used.totals.produced.toFixed(0)} kWh produced.`}
+          columns={['Date', 'Self-consumed', 'Imported', 'Used', 'Exported', 'Produced']}
+          rows={[
+            ...used.series.map((row) => [
+              row.d,
+              fixed(row.self),
+              fixed(row.imported),
+              fixed(row.used),
+              fixed(row.exported),
+              fixed(row.produced),
+            ]),
+            [
+              'TOTAL',
+              fixed(used.totals.self),
+              fixed(used.totals.imported),
+              fixed(used.totals.used),
+              fixed(used.totals.exported),
+              fixed(used.totals.produced),
+            ],
+          ]}
+        />
+
+        <DataTable
+          chart="breakeven"
+          caption="On-peak share against the break-even share"
+          columns={['Window', 'Days', 'On-peak kWh', 'Total kWh', 'On-peak share', 'Break-even share', 'Move kWh', 'Move / day']}
+          rows={breakeven.map((row) => [
+            row.window,
+            String(row.days),
+            fixed(row.on),
+            fixed(row.total),
+            percent(row.share, 1),
+            percent(row.threshold, 1),
+            fixed(row.move_kwh, 1),
+            fixed(row.move_per_day, 2),
+          ])}
+        />
+
+        <DataTable
+          chart="payback"
+          caption="Time of use against flat, week by week"
+          note={`${charts.paybackSummary.above} weeks above the line, ${charts.paybackSummary.below} below; net ${money(charts.paybackSummary.sum)}.`}
+          columns={['Week', 'Days', 'On-peak kWh', 'Off-peak kWh', 'On-peak share', 'TOU $', 'Flat $', 'Δ TOU − flat']}
+          rows={payback.map((row) => [
+            row.w,
+            String(row.days),
+            fixed(row.on),
+            fixed(row.off),
+            percent(row.share, 1),
+            money(row.tou),
+            money(row.flat),
+            money(row.delta),
+          ])}
+        />
+
+        <DataTable
+          chart="shift"
+          caption="Revenue from shifting export into the evening"
+          note={`${(shift.assumptions.round_trip * 100).toFixed(0)}% round trip; ${(shift.seasons[0].gain_per_capture * 100).toFixed(2)}¢/kWh summer and ${(shift.seasons[1].gain_per_capture * 100).toFixed(2)}¢/kWh winter.`}
+          columns={[
+            'Usable kWh',
+            'Delivered kWh',
+            'Revenue $',
+            'Utilization',
+            'Capped days',
+            'Marginal $',
+            'Break-even 10y $/kWh',
+          ]}
+          rows={shift.capacity.map((row) => [
+            fixed(row.kwh, 1),
+            fixed(row.delivered_kwh),
+            money(row.revenue_usd),
+            percent(row.utilization, 0),
+            String(row.capped_days),
+            money(row.marginal_usd),
+            money(row.break_even_10y_usd_per_kwh, 0),
+          ])}
+        />
+      </div>
+    </section>
+  )
+}
+
 export function Charts() {
   usePageMeta(
     'Charts',
@@ -1583,6 +1996,8 @@ export function Charts() {
           <Shift />
         </Figure>
       </div>
+
+      <ChartPayloads />
 
       <p className="mt-8 text-sm text-muted">
         The source columns and the arithmetic are in{' '}

@@ -1,7 +1,7 @@
 {
   "schema": "kb-energy-export/1",
-  "generated_at_utc": "2026-12-07T13:20:09Z",
-  "generated_at_local": "2026-12-07T06:20:09-07:00",
+  "generated_at_utc": "2026-12-08T13:20:08Z",
+  "generated_at_local": "2026-12-08T06:20:08-07:00",
   "timezone": "America/Denver",
   "time_policy": {
     "storage": "Source databases store UTC instants plus a collector-rendered local string.",
@@ -47,23 +47,23 @@
   },
   "coverage": {
     "solar_production": {
-      "daily_rows": 1211,
-      "daily_with_analysis": 1211,
+      "daily_rows": 1213,
+      "daily_with_analysis": 1212,
       "analysis_production_mismatches": 0,
       "analysis_latest_day_excluded": false,
       "interval_files_are_sparse": "SolarEdge returns only intervals with production, so a day may hold far fewer than 96 fifteen-minute or 24 hourly rows.",
       "first_local": "2023-08-14",
-      "last_local": "2026-12-06"
+      "last_local": "2026-12-08"
     },
     "grid_usage": {
       "daily_rows": 399,
       "first_local": "2025-05-01",
       "last_local": "2026-12-04"
     },
-    "joined_days": 1211
+    "joined_days": 1213
   },
   "consistency": {
-    "local_time_rows_checked": 88887,
+    "local_time_rows_checked": 88946,
     "local_time_mismatches": 0,
     "analysis_production_mismatches": 0,
     "analysis_latest_day_excluded": false
@@ -71,11 +71,11 @@
   "files": [
     {
       "name": "solar-production-15min.csv",
-      "rows": 61803,
-      "bytes": 4017260,
-      "sha256": "73084a50ce8699cb4879d259638f0fa667175646076a16792c635fdb5c06d7a7",
+      "rows": 61843,
+      "bytes": 4019860,
+      "sha256": "005427b0d8e17acb3f7b48a1eecbcf0e556ed3c76740cf211e379873fbb48dbe",
       "first_local": "2023-08-14",
-      "last_local": "2026-12-06",
+      "last_local": "2026-12-08",
       "columns": [
         "interval_start_local",
         "interval_start_utc",
@@ -85,11 +85,11 @@
     },
     {
       "name": "solar-production-daily.csv",
-      "rows": 1211,
-      "bytes": 182984,
-      "sha256": "0b98423252fcb48adaeb7e9d72ae552eb3768e3563574a50a97e0f02503aa02c",
+      "rows": 1213,
+      "bytes": 183211,
+      "sha256": "492356652ba78a751dfc6a343c65e0b5b43dd268f3d0bc1002be659fd26934aa",
       "first_local": "2023-08-14",
-      "last_local": "2026-12-06",
+      "last_local": "2026-12-08",
       "columns": [
         "date_local",
         "interval_start_local",
@@ -113,11 +113,11 @@
     },
     {
       "name": "solar-production-hourly.csv",
-      "rows": 17664,
-      "bytes": 1148225,
-      "sha256": "0cf12a4a7d0521f4d7c23fb3a2c0b0f494144a91e51a6b34adf2a835830b289e",
+      "rows": 17677,
+      "bytes": 1149070,
+      "sha256": "219f7eaad9477f0562ebbb3c9ff6778a469efd10465425d3db3588b2cb78f0b1",
       "first_local": "2023-08-14",
-      "last_local": "2026-12-06",
+      "last_local": "2026-12-08",
       "columns": [
         "interval_start_local",
         "interval_start_utc",
@@ -129,7 +129,7 @@
       "name": "solar-production-monthly.csv",
       "rows": 41,
       "bytes": 3119,
-      "sha256": "77a6e2566b93874bd3dd874ae0836b46adbebc85a04378059e36f679cd9dd853",
+      "sha256": "30799437dcaba538a380eac98ac59dd62e24852b2223381ca62bf0a4a20773ec",
       "first_local": "2023-08-01",
       "last_local": "2026-12-01",
       "columns": [
@@ -144,7 +144,7 @@
       "name": "solar-production-yearly.csv",
       "rows": 4,
       "bytes": 334,
-      "sha256": "9951cd09f77978fdf09254530d97734024e4d42ac3d225c9a37e87c4eca2b3fc",
+      "sha256": "358bbe4fa00d47d6b0bffbb33d25990b52b78a4f5dc3f02bd872c9ddb00640e0",
       "first_local": "2023-01-01",
       "last_local": "2026-01-01",
       "columns": [
@@ -228,11 +228,11 @@
     },
     {
       "name": "energy-daily-joined.csv",
-      "rows": 1211,
-      "bytes": 38134,
-      "sha256": "0911d79b1ed6d3d0fadf5d6b44911e7678a91356e250353139d293feb8b7bcd0",
+      "rows": 1213,
+      "bytes": 38186,
+      "sha256": "c74f27756fa9ba3951ef9f96d42c975ab5a367f03588cc003a0e4fd210e545ea",
       "first_local": "2023-08-14",
-      "last_local": "2026-12-06",
+      "last_local": "2026-12-08",
       "columns": [
         "date_local",
         "solar_production_kwh",
@@ -250,7 +250,7 @@
       "name": "analysis-events.csv",
       "rows": 32,
       "bytes": 3915,
-      "sha256": "9fa7b2eb9f494d7549f752ea680eb4c784334b8c281e6fd46379083ebd5eecd6",
+      "sha256": "f089c33d1f311fb94861cae179e6cb286b9bd8652f90eee5ce04758bb6122365",
       "first_local": "2023-10-30",
       "last_local": "2026-10-20",
       "columns": [

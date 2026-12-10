@@ -1,7 +1,7 @@
 {
   "schema": "kb-energy-export/1",
-  "generated_at_utc": "2026-12-09T13:20:42Z",
-  "generated_at_local": "2026-12-09T06:20:42-07:00",
+  "generated_at_utc": "2026-12-10T13:20:10Z",
+  "generated_at_local": "2026-12-10T06:20:10-07:00",
   "timezone": "America/Denver",
   "time_policy": {
     "storage": "Source databases store UTC instants plus a collector-rendered local string.",

@@ -14,8 +14,11 @@
  *   node scripts/doomlint.mjs dist --fail-on high
  *   node scripts/doomlint.mjs dist --verbose
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const RULES = {
   'DOOM-001': ['critical', 10, 30, 'cross-origin content is not painted'],
@@ -31,7 +34,7 @@ const RULES = {
   'DOOM-030': ['critical', 10, 30, 'content does not survive without JavaScript'],
   'DOOM-032': ['high', 5, 20, 'image carries no alt text'],
   'DOOM-040': ['low', 1, 5, 'more than two font families'],
-  'DOOM-002': ['low', 1, 5, 'rendering depends on the viewer environment'],
+  'DOOM-002': ['medium', 2.5, 10, 'a dark scheme is declared but never measured'],
   // Not listed on the page, and only evaluated when DOOM_MUSIC is set. A frame
   // has no sound, so a page that needs audio to be understood has a requirement
   // it cannot meet for a renderer, a muted reader, or a transcript.
@@ -48,6 +51,17 @@ const verbose = args.includes('--verbose')
 const music = Boolean(process.env.DOOM_MUSIC)
 const failOnIndex = args.indexOf('--fail-on')
 const failOn = failOnIndex > -1 ? args[failOnIndex + 1] : null
+const contrastIndex = args.indexOf('--contrast')
+const contrastPath = contrastIndex > -1 ? args[contrastIndex + 1] : join(root, 'contrast.json')
+
+// The acceptance for DOOM-002 and --fail-on is executable, not prose: three
+// fixtures, run through this file as a child process, because the exit status is
+// the contract. Kept out of `npm run build` (like the other self-tests) so the
+// build stays offline and single-pass.
+const selfTest = args.includes('--self-test')
+if (selfTest) {
+  process.exit(runSelfTest())
+}
 
 if (!existsSync(root)) {
   console.error(`doomlint: ${root} does not exist — build first`)
@@ -136,12 +150,37 @@ for (const file of files) {
 
 if (fonts.size > 2) hit('DOOM-040', 'document', `${fonts.size} families: ${[...fonts].join(', ')}`)
 
-// DOOM-002 is measured by the dynamic pass; the static pass can only note that
-// the stylesheet carries a dark scheme at all.
+// DOOM-002 is not "a dark scheme exists" — that would penalise the attempt, not
+// the failure. The static pass cannot measure contrast in a second mode, so the
+// finding is the *absence of a measurement*: a stylesheet that answers
+// prefers-color-scheme: dark must ship a contrast manifest naming a dark
+// variant (scripts/contrast.mjs writes one). A seed with the scheme and no
+// manifest fails; one that publishes pairs for the dark variant passes and shows
+// its numbers on its colour page (#1).
 const darkScheme = files.some(
   (f) => !f.endsWith('.html') && /prefers-color-scheme\s*:\s*dark/i.test(readFileSync(f, 'utf8')),
 )
-if (darkScheme) hit('DOOM-002', 'document', 'stylesheet answers prefers-color-scheme: dark')
+if (darkScheme) {
+  let manifest = null
+  try {
+    manifest = JSON.parse(readFileSync(contrastPath, 'utf8'))
+  } catch {
+    manifest = null
+  }
+  const coversDark =
+    manifest &&
+    Array.isArray(manifest.modes) &&
+    manifest.modes.includes('dark') &&
+    Array.isArray(manifest.pairs) &&
+    manifest.pairs.length > 0
+  if (!coversDark) {
+    hit(
+      'DOOM-002',
+      'document',
+      `stylesheet answers prefers-color-scheme: dark and ${contrastPath} ${manifest ? 'names no dark pairs' : 'is missing'}`,
+    )
+  }
+}
 
 // --- score -----------------------------------------------------------------
 const counts = {}
@@ -191,12 +230,97 @@ console.log(
 )
 
 if (failOn) {
+  // The flag is the operator saying "this severity fails": it filters every
+  // non-waived finding, not the gating subset. Advisory stays advisory for the
+  // badge and the score, not for the threshold (#1).
   const limit = ORDER[failOn] ?? 99
-  const blocked = gating.filter((f) => ORDER[RULES[f.rule][0]] <= limit)
+  const blocked = findings.filter((f) => !waivers.has(f.rule) && ORDER[RULES[f.rule][0]] <= limit)
   if (blocked.length) {
     console.error(`\ndoomlint: ${blocked.length} finding(s) at or above "${failOn}"`)
     for (const finding of blocked.slice(0, 10))
       console.error(`  ${finding.rule}  ${finding.file}  ${finding.detail}`)
     process.exit(1)
   }
+}
+
+// --- self-test -------------------------------------------------------------
+// Three fixtures, each a directory doomlint is run against as a child process:
+//
+//   dark-no-manifest   a dark scheme, no contrast manifest        -> DOOM-002, exit 1 (medium)
+//   dark-with-manifest the same stylesheet + dark pairs named     -> clean, exit 0
+//   low-rule           a low finding (border-radius), no dark     -> exit 1 on low, 0 on medium
+function runSelfTest() {
+  const fixture = (name, html, css, manifest) => {
+    const dir = mkdtempSync(join(tmpdir(), `doomlint-${name}-`))
+    writeFileSync(join(dir, 'index.html'), html)
+    writeFileSync(join(dir, 'app.css'), css)
+    if (manifest) writeFileSync(join(dir, 'contrast.json'), JSON.stringify(manifest))
+    return dir
+  }
+  const page =
+    '<!doctype html><html><head><meta name="viewport" content="width=device-width">' +
+    '<link rel="stylesheet" href="/app.css"></head><body><h1>A page</h1>' +
+    '<p>' +
+    'This paragraph carries enough ordinary prose that the without-JavaScript rule ' +
+    'has something to read, which is the point of the static pass.' +
+    '</p></body></html>'
+  const dark = '@media (prefers-color-scheme: dark) { :root { color-scheme: dark } }'
+  const flat = 'body { color: #d9d3c6; background: #0b0a0b; }'
+  const rounded = 'body { border-radius: 4px; }'
+
+  const cases = [
+    {
+      name: 'dark-no-manifest',
+      dir: fixture('dark-no-manifest', page, dark + flat, null),
+      severity: 'medium',
+      wantExit: 1,
+      wantOutput: /DOOM-002/,
+    },
+    {
+      name: 'dark-with-manifest',
+      dir: fixture('dark-with-manifest', page, dark + flat, {
+        modes: ['dark'],
+        pairs: [{ fg: '#d9d3c6', bg: '#0b0a0b', min: 7 }],
+      }),
+      severity: 'medium',
+      wantExit: 0,
+      wantOutput: null,
+    },
+    {
+      name: 'low-rule',
+      dir: fixture('low-rule', page, flat + rounded, null),
+      severity: 'low',
+      wantExit: 1,
+      wantOutput: /DOOM-020/,
+    },
+    {
+      name: 'low-rule-above-threshold',
+      dir: null,
+      severity: 'medium',
+      wantExit: 0,
+      wantOutput: null,
+    },
+  ]
+  // The threshold case reuses the low-rule fixture rather than making a fourth.
+  cases[cases.length - 1].dir = cases[2].dir
+
+  let failed = 0
+  for (const item of cases) {
+    const run = spawnSync(
+      process.execPath,
+      [fileURLToPath(import.meta.url), item.dir, '--fail-on', item.severity, '--verbose'],
+      // cwd inside the fixture so the repository's .doomignore cannot waive the
+      // rules the self-test is proving.
+      { cwd: item.dir, encoding: 'utf8' },
+    )
+    const output = `${run.stdout ?? ''}${run.stderr ?? ''}`
+    const ok = run.status === item.wantExit && (!item.wantOutput || item.wantOutput.test(output))
+    if (!ok) {
+      failed += 1
+      console.error(`self-test: ${item.name} exited ${run.status}, wanted ${item.wantExit}`)
+      console.error(output)
+    }
+  }
+  console.log(`doomlint self-test: ${cases.length - failed}/${cases.length} pass`)
+  return failed ? 1 : 0
 }

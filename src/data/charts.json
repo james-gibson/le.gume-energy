@@ -7,8 +7,8 @@
     "joined": "public/data/energy-daily-joined.csv"
   },
   "record": {
-    "exported_at_utc": "2026-12-18T13:26:44Z",
-    "exported_at_local": "2026-12-18T06:26:44-07:00",
+    "exported_at_utc": "2026-12-19T13:22:16Z",
+    "exported_at_local": "2026-12-19T06:22:16-07:00",
     "last_day": "2026-12-08",
     "age_days": 0,
     "state": "current"
@@ -21,7 +21,7 @@
       "d": "2024-05-08",
       "kwh": 44.479
     },
-    "self_window_avg": 0.4338
+    "self_window_avg": 0.5234
   },
   "monthly": [
     {
@@ -1966,30 +1966,6 @@
   },
   "self": [
     {
-      "d": "2026-11-05",
-      "ratio": 0.3205,
-      "production": 15.93,
-      "export": 10.82
-    },
-    {
-      "d": "2026-11-06",
-      "ratio": 0.3956,
-      "production": 15,
-      "export": 9.07
-    },
-    {
-      "d": "2026-11-07",
-      "ratio": 0.2762,
-      "production": 15.75,
-      "export": 11.4
-    },
-    {
-      "d": "2026-11-08",
-      "ratio": 0.3082,
-      "production": 15.38,
-      "export": 10.64
-    },
-    {
       "d": "2026-11-09",
       "ratio": 0.3378,
       "production": 15.06,
@@ -2144,6 +2120,30 @@
       "ratio": 0.6655,
       "production": 7.63,
       "export": 2.55
+    },
+    {
+      "d": "2026-12-05",
+      "ratio": 0.9902,
+      "production": 2.65,
+      "export": 0.03
+    },
+    {
+      "d": "2026-12-06",
+      "ratio": 1,
+      "production": 0.19,
+      "export": 0
+    },
+    {
+      "d": "2026-12-07",
+      "ratio": 1,
+      "production": 0.96,
+      "export": 0
+    },
+    {
+      "d": "2026-12-08",
+      "ratio": 0.9963,
+      "production": 4.61,
+      "export": 0.02
     }
   ],
   "diurnal": {
@@ -2557,10 +2557,10 @@
     },
     {
       "m": "2026-12",
-      "production": 27.2,
-      "self": 16.9,
-      "export": 10.3,
-      "consumption": 59.3
+      "production": 35.6,
+      "self": 25.3,
+      "export": 39.5,
+      "consumption": 476.7
     }
   ],
   "yearly": [
@@ -3030,7 +3030,7 @@
         "kwh": 7.63,
         "clear": false,
         "residual": 0.0761,
-        "draw": 10.35,
+        "draw": 15.46,
         "export": 2.55
       },
       {
@@ -3038,32 +3038,32 @@
         "kwh": 2.65,
         "clear": false,
         "residual": -0.2869,
-        "draw": null,
-        "export": null
+        "draw": 24.7,
+        "export": 0.03
       },
       {
         "d": "2026-12-06",
         "kwh": 0.19,
         "clear": false,
         "residual": -0.5389,
-        "draw": null,
-        "export": null
+        "draw": 57.04,
+        "export": 0
       },
       {
         "d": "2026-12-07",
         "kwh": 0.96,
         "clear": true,
         "residual": -0.511,
-        "draw": null,
-        "export": null
+        "draw": 38.3,
+        "export": 0
       },
       {
         "d": "2026-12-08",
         "kwh": 4.61,
         "clear": true,
         "residual": -0.3499,
-        "draw": null,
-        "export": null
+        "draw": 34.68,
+        "export": 0.02
       }
     ],
     "events": [
@@ -3231,7 +3231,7 @@
   },
   "touDays": {
     "from": "2026-10-15",
-    "to": "2026-12-04",
+    "to": "2026-12-18",
     "days": [
       {
         "d": "2026-10-15",
@@ -3485,13 +3485,83 @@
       },
       {
         "d": "2026-12-04",
-        "on": 1.1,
-        "off": 9.25
+        "on": 3.36,
+        "off": 12.1
+      },
+      {
+        "d": "2026-12-05",
+        "on": 0,
+        "off": 24.7
+      },
+      {
+        "d": "2026-12-06",
+        "on": 0,
+        "off": 57.04
+      },
+      {
+        "d": "2026-12-07",
+        "on": 6.5,
+        "off": 31.8
+      },
+      {
+        "d": "2026-12-08",
+        "on": 6.71,
+        "off": 27.97
+      },
+      {
+        "d": "2026-12-09",
+        "on": 5.9,
+        "off": 23.8
+      },
+      {
+        "d": "2026-12-10",
+        "on": 3.39,
+        "off": 17.46
+      },
+      {
+        "d": "2026-12-11",
+        "on": 5.73,
+        "off": 13.29
+      },
+      {
+        "d": "2026-12-12",
+        "on": 0,
+        "off": 31.32
+      },
+      {
+        "d": "2026-12-13",
+        "on": 0,
+        "off": 30.73
+      },
+      {
+        "d": "2026-12-14",
+        "on": 6.54,
+        "off": 23.53
+      },
+      {
+        "d": "2026-12-15",
+        "on": 5.94,
+        "off": 16.24
+      },
+      {
+        "d": "2026-12-16",
+        "on": 6.74,
+        "off": 22.65
+      },
+      {
+        "d": "2026-12-17",
+        "on": 7.22,
+        "off": 22.57
+      },
+      {
+        "d": "2026-12-18",
+        "on": 0,
+        "off": 14.51
       }
     ],
     "totals": {
-      "on": 98.3,
-      "off": 515.3
+      "on": 155.2,
+      "off": 875.8
     }
   },
   "pricing": {
@@ -3519,13 +3589,13 @@
     },
     "observed": {
       "from": "2026-10-15",
-      "to": "2026-12-04",
-      "days": 51,
-      "on": 98.3,
-      "off": 515.3,
-      "tou": 53.02,
-      "flat": 52.59,
-      "delta": 0.43
+      "to": "2026-12-18",
+      "days": 65,
+      "on": 155.2,
+      "off": 875.8,
+      "tou": 87.93,
+      "flat": 88.36,
+      "delta": -0.43
     },
     "seasonal": [
       {
@@ -3593,16 +3663,16 @@
       }
     ],
     "storage": {
-      "winter_on_peak_kwh": 98.3,
-      "winter_saved_usd": 11.34,
+      "winter_on_peak_kwh": 155.2,
+      "winter_saved_usd": 17.91,
       "summer_on_peak_kwh": 520.6,
       "summer_saved_usd": 69.72
     }
   },
   "usedVsExported": {
     "from": "2025-05-01",
-    "to": "2026-12-04",
-    "days": 174,
+    "to": "2026-12-08",
+    "days": 178,
     "series": [
       {
         "d": "2025-05-01",
@@ -4991,30 +5061,62 @@
       {
         "d": "2026-12-04",
         "self": 5.08,
-        "imported": 10.35,
-        "used": 15.43,
+        "imported": 15.46,
+        "used": 20.54,
         "exported": 2.55,
         "produced": 7.63
+      },
+      {
+        "d": "2026-12-05",
+        "self": 2.63,
+        "imported": 24.7,
+        "used": 27.33,
+        "exported": 0.03,
+        "produced": 2.65
+      },
+      {
+        "d": "2026-12-06",
+        "self": 0.19,
+        "imported": 57.04,
+        "used": 57.23,
+        "exported": 0,
+        "produced": 0.19
+      },
+      {
+        "d": "2026-12-07",
+        "self": 0.96,
+        "imported": 38.3,
+        "used": 39.26,
+        "exported": 0,
+        "produced": 0.96
+      },
+      {
+        "d": "2026-12-08",
+        "self": 4.59,
+        "imported": 34.68,
+        "used": 39.27,
+        "exported": 0.02,
+        "produced": 4.61
       }
     ],
     "totals": {
-      "used": 7018.3,
-      "self": 3893.3,
-      "imported": 3125.1,
+      "used": 7186.5,
+      "self": 3901.6,
+      "imported": 3284.9,
       "exported": 777.2,
-      "produced": 4670.4
+      "produced": 4678.9
     }
   },
   "breakeven": [
     {
       "window": "billed winter, 30 d",
-      "days": 51,
-      "on": 98.3,
-      "total": 613.6,
-      "share": 0.1602,
+      "days": 65,
+      "on": 155.2,
+      "total": 1031,
+      "share": 0.1505,
       "threshold": 0.1541,
-      "move_kwh": 3.8,
-      "move_per_day": 0.07,
+      "move_kwh": 0,
+      "move_per_day": 0,
       "credit_included": false
     },
     {
@@ -5318,28 +5420,50 @@
     },
     {
       "w": "2026-11-30",
+      "days": 7,
+      "on": 17.7,
+      "off": 142.1,
+      "share": 0.1109,
+      "tou": 12.9,
+      "flat": 13.7,
+      "delta": -0.8,
+      "source": "billed"
+    },
+    {
+      "w": "2026-12-07",
+      "days": 7,
+      "on": 28.2,
+      "off": 176.4,
+      "share": 0.138,
+      "tou": 17.15,
+      "flat": 17.53,
+      "delta": -0.38,
+      "source": "billed"
+    },
+    {
+      "w": "2026-12-14",
       "days": 5,
-      "on": 15.5,
-      "off": 57.5,
-      "share": 0.2119,
-      "tou": 6.74,
-      "flat": 6.25,
-      "delta": 0.49,
+      "on": 26.4,
+      "off": 99.5,
+      "share": 0.2099,
+      "tou": 11.6,
+      "flat": 10.79,
+      "delta": 0.81,
       "source": "billed"
     }
   ],
   "paybackSummary": {
-    "weeks": 26,
+    "weeks": 28,
     "above": 18,
-    "below": 8,
-    "sum": 15.99
+    "below": 10,
+    "sum": 15.13
   },
   "eveningShift": {
     "window": {
       "from": "2025-05-01",
-      "to": "2026-12-04",
-      "days": 174,
-      "weekdays": 124
+      "to": "2026-12-08",
+      "days": 178,
+      "weekdays": 126
     },
     "assumptions": {
       "round_trip": 0.9,
@@ -5367,14 +5491,14 @@
       },
       {
         "season": "winter",
-        "weekdays": 59,
+        "weekdays": 61,
         "capture_kwh": 329,
         "delivered_kwh": 296.1,
-        "revenue_usd": 31.93,
+        "revenue_usd": 31.94,
         "per_weekday": {
-          "mean": 5.58,
-          "median": 6.68,
-          "p90": 11.63,
+          "mean": 5.39,
+          "median": 6.46,
+          "p90": 11.07,
           "max": 16.8
         },
         "gain_per_capture": 0.0971,
@@ -5386,80 +5510,80 @@
       {
         "kwh": 2.5,
         "delivered_kwh": 228.3,
-        "utilization": 0.737,
+        "utilization": 0.725,
         "revenue_usd": 26.91,
         "marginal_usd": 26.91,
         "capped_days": 72,
-        "weekdays": 124,
-        "annual_revenue_usd": 56.41,
-        "break_even_10y_usd_per_kwh": 225.66,
-        "break_even_15y_usd_per_kwh": 338.49,
-        "break_even_20y_usd_per_kwh": 451.32
+        "weekdays": 126,
+        "annual_revenue_usd": 55.52,
+        "break_even_10y_usd_per_kwh": 222.09,
+        "break_even_15y_usd_per_kwh": 333.14,
+        "break_even_20y_usd_per_kwh": 444.19
       },
       {
         "kwh": 5,
-        "delivered_kwh": 379.2,
-        "utilization": 0.612,
+        "delivered_kwh": 379.3,
+        "utilization": 0.602,
         "revenue_usd": 44.37,
         "marginal_usd": 17.47,
         "capped_days": 49,
-        "weekdays": 124,
-        "annual_revenue_usd": 93.04,
-        "break_even_10y_usd_per_kwh": 186.08,
-        "break_even_15y_usd_per_kwh": 279.11,
-        "break_even_20y_usd_per_kwh": 372.15
+        "weekdays": 126,
+        "annual_revenue_usd": 91.57,
+        "break_even_10y_usd_per_kwh": 183.13,
+        "break_even_15y_usd_per_kwh": 274.7,
+        "break_even_20y_usd_per_kwh": 366.26
       },
       {
         "kwh": 7.5,
         "delivered_kwh": 470.4,
-        "utilization": 0.506,
+        "utilization": 0.498,
         "revenue_usd": 54.61,
         "marginal_usd": 10.23,
         "capped_days": 24,
-        "weekdays": 124,
-        "annual_revenue_usd": 114.49,
-        "break_even_10y_usd_per_kwh": 152.66,
-        "break_even_15y_usd_per_kwh": 228.99,
-        "break_even_20y_usd_per_kwh": 305.32
+        "weekdays": 126,
+        "annual_revenue_usd": 112.68,
+        "break_even_10y_usd_per_kwh": 150.24,
+        "break_even_15y_usd_per_kwh": 225.36,
+        "break_even_20y_usd_per_kwh": 300.48
       },
       {
         "kwh": 10,
-        "delivered_kwh": 508.9,
-        "utilization": 0.41,
+        "delivered_kwh": 509,
+        "utilization": 0.404,
         "revenue_usd": 58.82,
         "marginal_usd": 4.21,
         "capped_days": 6,
-        "weekdays": 124,
-        "annual_revenue_usd": 123.33,
-        "break_even_10y_usd_per_kwh": 123.33,
-        "break_even_15y_usd_per_kwh": 185,
-        "break_even_20y_usd_per_kwh": 246.66
+        "weekdays": 126,
+        "annual_revenue_usd": 121.38,
+        "break_even_10y_usd_per_kwh": 121.38,
+        "break_even_15y_usd_per_kwh": 182.07,
+        "break_even_20y_usd_per_kwh": 242.76
       },
       {
         "kwh": 15,
         "delivered_kwh": 523.1,
-        "utilization": 0.281,
+        "utilization": 0.277,
         "revenue_usd": 60.34,
         "marginal_usd": 1.52,
         "capped_days": 1,
-        "weekdays": 124,
-        "annual_revenue_usd": 126.52,
-        "break_even_10y_usd_per_kwh": 84.35,
-        "break_even_15y_usd_per_kwh": 126.52,
-        "break_even_20y_usd_per_kwh": 168.7
+        "weekdays": 126,
+        "annual_revenue_usd": 124.52,
+        "break_even_10y_usd_per_kwh": 83.01,
+        "break_even_15y_usd_per_kwh": 124.52,
+        "break_even_20y_usd_per_kwh": 166.03
       },
       {
         "kwh": 20,
         "delivered_kwh": 523.2,
-        "utilization": 0.211,
+        "utilization": 0.208,
         "revenue_usd": 60.36,
         "marginal_usd": 0.01,
         "capped_days": 0,
-        "weekdays": 124,
-        "annual_revenue_usd": 126.55,
-        "break_even_10y_usd_per_kwh": 63.28,
-        "break_even_15y_usd_per_kwh": 94.91,
-        "break_even_20y_usd_per_kwh": 126.55
+        "weekdays": 126,
+        "annual_revenue_usd": 124.55,
+        "break_even_10y_usd_per_kwh": 62.27,
+        "break_even_15y_usd_per_kwh": 93.41,
+        "break_even_20y_usd_per_kwh": 124.55
       }
     ],
     "sensitivity": [
@@ -5489,29 +5613,29 @@
       },
       "installed_cost_10kwh": {
         "kwh": 10,
-        "delivered_kwh": 508.9,
-        "utilization": 0.41,
+        "delivered_kwh": 509,
+        "utilization": 0.404,
         "revenue_usd": 58.82,
         "marginal_usd": 4.21,
         "capped_days": 6,
-        "weekdays": 124,
-        "annual_revenue_usd": 123.33,
-        "break_even_10y_usd_per_kwh": 123.33,
-        "break_even_15y_usd_per_kwh": 185,
-        "break_even_20y_usd_per_kwh": 246.66
+        "weekdays": 126,
+        "annual_revenue_usd": 121.38,
+        "break_even_10y_usd_per_kwh": 121.38,
+        "break_even_15y_usd_per_kwh": 182.07,
+        "break_even_20y_usd_per_kwh": 242.76
       },
       "installed_cost_5kwh": {
         "kwh": 5,
-        "delivered_kwh": 379.2,
-        "utilization": 0.612,
+        "delivered_kwh": 379.3,
+        "utilization": 0.602,
         "revenue_usd": 44.37,
         "marginal_usd": 17.47,
         "capped_days": 49,
-        "weekdays": 124,
-        "annual_revenue_usd": 93.04,
-        "break_even_10y_usd_per_kwh": 186.08,
-        "break_even_15y_usd_per_kwh": 279.11,
-        "break_even_20y_usd_per_kwh": 372.15
+        "weekdays": 126,
+        "annual_revenue_usd": 91.57,
+        "break_even_10y_usd_per_kwh": 183.13,
+        "break_even_15y_usd_per_kwh": 274.7,
+        "break_even_20y_usd_per_kwh": 366.26
       }
     }
   },
@@ -5597,9 +5721,9 @@
       "clear": 12,
       "mean_kwh": 10.78,
       "residual": -0.0642,
-      "self_ratio": 0.4506,
-      "export_share": 0.5697,
-      "grid_days": 26
+      "self_ratio": 0.5234,
+      "export_share": 0.5698,
+      "grid_days": 30
     },
     "previous": {
       "from": "2026-10-10",

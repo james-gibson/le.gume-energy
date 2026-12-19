@@ -59,9 +59,9 @@
         "record": {
           "epochId": "record",
           "start": "2023-08-14T00:00:00Z",
-          "end": "2026-12-09T00:00:00Z",
+          "end": "2026-12-19T00:00:00Z",
           "start_ns": "1691971200000000000",
-          "end_ns": "1796774400000000000",
+          "end_ns": "1797638400000000000",
           "precision": 86400000000000,
           "description": "The published record, first to last day."
         }
@@ -72,9 +72,9 @@
     "record": {
       "epochId": "record",
       "start": "2023-08-14T00:00:00Z",
-      "end": "2026-12-09T00:00:00Z",
+      "end": "2026-12-19T00:00:00Z",
       "start_ns": "1691971200000000000",
-      "end_ns": "1796774400000000000",
+      "end_ns": "1797638400000000000",
       "precision": 86400000000000,
       "description": "The published record, first to last day."
     }
@@ -114,9 +114,9 @@
       {
         "id": "year-2026",
         "start": "2026-01-01T00:00:00Z",
-        "end": "2026-12-09T00:00:00Z",
+        "end": "2026-12-19T00:00:00Z",
         "start_ns": "1767225600000000000",
-        "end_ns": "1796774400000000000",
+        "end_ns": "1797638400000000000",
         "type": "phase",
         "status": "active",
         "description": "342 days, 8172.6 kWh"
@@ -614,20 +614,6 @@
         "description": "recovered on 2026-10-27 from -0.161 to 0.092 after 1 negative clear day(s)"
       },
       {
-        "id": "utility-window-end",
-        "timestamp": "2026-12-04T12:00:00Z",
-        "timestamp_ns": "1796385600000000000",
-        "significance": 0.6,
-        "tags": [
-          "utility",
-          "window"
-        ],
-        "type": "milestone",
-        "precision": 86400000000000,
-        "certainty": 1,
-        "description": "Latest utility day: 2026-12-04"
-      },
-      {
         "id": "event-2026-12-07-snow-or-coverage",
         "timestamp": "2026-12-07T12:00:00Z",
         "timestamp_ns": "1796644800000000000",
@@ -654,6 +640,20 @@
         "precision": 86400000000000,
         "certainty": 1,
         "description": "Last day in the record: 2026-12-08"
+      },
+      {
+        "id": "utility-window-end",
+        "timestamp": "2026-12-18T12:00:00Z",
+        "timestamp_ns": "1797595200000000000",
+        "significance": 0.6,
+        "tags": [
+          "utility",
+          "window"
+        ],
+        "type": "milestone",
+        "precision": 86400000000000,
+        "certainty": 1,
+        "description": "Latest utility day: 2026-12-18"
       }
     ],
     "windows": {
@@ -680,11 +680,11 @@
         "last_local": "2026-12-08"
       },
       "grid_usage": {
-        "daily_rows": 399,
+        "daily_rows": 441,
         "first_local": "2025-05-01",
-        "last_local": "2026-12-04"
+        "last_local": "2026-12-18"
       },
-      "joined_days": 1213
+      "joined_days": 1223
     },
     "system": {
       "peak_power_kwp": 7,

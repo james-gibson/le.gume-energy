@@ -1,7 +1,7 @@
 {
   "schema": "kb-energy-export/1",
-  "generated_at_utc": "2026-12-18T13:26:44Z",
-  "generated_at_local": "2026-12-18T06:26:44-07:00",
+  "generated_at_utc": "2026-12-19T13:22:16Z",
+  "generated_at_local": "2026-12-19T06:22:16-07:00",
   "timezone": "America/Denver",
   "time_policy": {
     "storage": "Source databases store UTC instants plus a collector-rendered local string.",
@@ -56,14 +56,14 @@
       "last_local": "2026-12-08"
     },
     "grid_usage": {
-      "daily_rows": 399,
+      "daily_rows": 441,
       "first_local": "2025-05-01",
-      "last_local": "2026-12-04"
+      "last_local": "2026-12-18"
     },
-    "joined_days": 1213
+    "joined_days": 1223
   },
   "consistency": {
-    "local_time_rows_checked": 88997,
+    "local_time_rows_checked": 89198,
     "local_time_mismatches": 0,
     "analysis_production_mismatches": 0,
     "analysis_latest_day_excluded": false
@@ -156,11 +156,11 @@
     },
     {
       "name": "grid-usage-15min.csv",
-      "rows": 1756,
-      "bytes": 147180,
-      "sha256": "dd1371cea784d85b05a6348fc3e5e03c20068e7431cb3adc682fee30b4265569",
+      "rows": 1818,
+      "bytes": 152490,
+      "sha256": "29769fa179c4ff2af24ac4445acbc1fa1c9014ee0bca9405272ff6d716cf7452",
       "first_local": "2025-08-29",
-      "last_local": "2026-12-04",
+      "last_local": "2026-12-19",
       "columns": [
         "interval_start_local",
         "interval_start_utc",
@@ -174,11 +174,11 @@
     },
     {
       "name": "grid-usage-hourly.csv",
-      "rows": 3574,
-      "bytes": 293150,
-      "sha256": "cc7cd3b4dcfb27743541d618523e169e81acd927398bf7157b7c053635ca062c",
+      "rows": 3670,
+      "bytes": 301273,
+      "sha256": "c057ae9f73d1bf1333db06f758ac345f94ed13cf2df65512bb02a8fa202d6fa5",
       "first_local": "2025-05-01",
-      "last_local": "2026-12-04",
+      "last_local": "2026-12-18",
       "columns": [
         "interval_start_local",
         "interval_start_utc",
@@ -192,11 +192,11 @@
     },
     {
       "name": "grid-usage-daily.csv",
-      "rows": 399,
-      "bytes": 34397,
-      "sha256": "33801244dfb15577d7b4075a6c092ddb1efbbf77d69c5a4149bc1c317e94a176",
+      "rows": 441,
+      "bytes": 37952,
+      "sha256": "4003493a587472d77435408bb30e1d44d7c1912f56096469564f2155c2ec5a50",
       "first_local": "2025-05-01",
-      "last_local": "2026-12-04",
+      "last_local": "2026-12-18",
       "columns": [
         "interval_start_local",
         "interval_start_utc",
@@ -210,11 +210,11 @@
     },
     {
       "name": "grid-usage-monthly.csv",
-      "rows": 13,
-      "bytes": 1164,
-      "sha256": "8beb2f0343654579e9ea4d1d62fe35139646947d266871070debd3841a597dc8",
+      "rows": 14,
+      "bytes": 1247,
+      "sha256": "4bef558295acce2de7de2c82ca85ca8b9650953f5bf6e6c271e964393ef19205",
       "first_local": "2025-11-06",
-      "last_local": "2026-11-09",
+      "last_local": "2026-12-10",
       "columns": [
         "interval_start_local",
         "interval_start_utc",
@@ -228,11 +228,11 @@
     },
     {
       "name": "energy-daily-joined.csv",
-      "rows": 1213,
-      "bytes": 38186,
-      "sha256": "91b6210a0b9e751f0723fbf1cebb7340389b4797c5a6d241368e392396b0e062",
+      "rows": 1223,
+      "bytes": 38834,
+      "sha256": "014ea9a3fb2e2be66fd9c79834b5753ddeb5d4855404d195eac1c8d6ff005a81",
       "first_local": "2023-08-14",
-      "last_local": "2026-12-08",
+      "last_local": "2026-12-18",
       "columns": [
         "date_local",
         "solar_production_kwh",

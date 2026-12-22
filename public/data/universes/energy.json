@@ -59,9 +59,9 @@
         "record": {
           "epochId": "record",
           "start": "2023-08-14T00:00:00Z",
-          "end": "2026-12-19T00:00:00Z",
+          "end": "2026-12-22T00:00:00Z",
           "start_ns": "1691971200000000000",
-          "end_ns": "1797638400000000000",
+          "end_ns": "1797897600000000000",
           "precision": 86400000000000,
           "description": "The published record, first to last day."
         }
@@ -72,9 +72,9 @@
     "record": {
       "epochId": "record",
       "start": "2023-08-14T00:00:00Z",
-      "end": "2026-12-19T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
       "start_ns": "1691971200000000000",
-      "end_ns": "1797638400000000000",
+      "end_ns": "1797897600000000000",
       "precision": 86400000000000,
       "description": "The published record, first to last day."
     }
@@ -114,12 +114,12 @@
       {
         "id": "year-2026",
         "start": "2026-01-01T00:00:00Z",
-        "end": "2026-12-19T00:00:00Z",
+        "end": "2026-12-22T00:00:00Z",
         "start_ns": "1767225600000000000",
-        "end_ns": "1797638400000000000",
+        "end_ns": "1797897600000000000",
         "type": "phase",
         "status": "active",
-        "description": "342 days, 8172.6 kWh"
+        "description": "355 days, 8315.6 kWh"
       }
     ],
     "keyframes": [
@@ -191,7 +191,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "2 clear day(s); min residual -0.508; snow/precip/cold"
+        "description": "2 clear day(s); min residual -0.509; snow/precip/cold"
       },
       {
         "id": "event-2023-12-28-snow-melt",
@@ -205,7 +205,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2023-12-30 from -0.323 to -0.079 after 2 negative clear day(s)"
+        "description": "recovered on 2023-12-30 from -0.322 to -0.078 after 2 negative clear day(s)"
       },
       {
         "id": "event-2023-12-28-snow-or-coverage",
@@ -219,7 +219,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "2 clear day(s); min residual -0.403; snow/precip/cold"
+        "description": "2 clear day(s); min residual -0.401; snow/precip/cold"
       },
       {
         "id": "event-2024-02-04-snow-melt",
@@ -233,7 +233,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2024-02-13 from -0.627 to -0.054 after 2 negative clear day(s)"
+        "description": "recovered on 2024-02-13 from -0.628 to -0.054 after 2 negative clear day(s)"
       },
       {
         "id": "event-2024-02-04-snow-or-coverage",
@@ -247,7 +247,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "1 clear day(s); min residual -0.631; snow/precip/cold"
+        "description": "1 clear day(s); min residual -0.632; snow/precip/cold"
       },
       {
         "id": "event-2024-02-11-snow-or-coverage",
@@ -317,7 +317,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2024-11-15 from -0.558 to -0.046 after 3 negative clear day(s)"
+        "description": "recovered on 2024-11-15 from -0.559 to -0.046 after 3 negative clear day(s)"
       },
       {
         "id": "event-2024-11-10-snow-or-coverage",
@@ -345,7 +345,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2024-12-01 from -0.436 to 0.015 after 2 negative clear day(s)"
+        "description": "recovered on 2024-12-01 from -0.433 to 0.019 after 2 negative clear day(s)"
       },
       {
         "id": "event-2024-11-28-snow-or-coverage",
@@ -359,7 +359,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "2 clear day(s); min residual -0.538; snow/precip/cold"
+        "description": "2 clear day(s); min residual -0.536; snow/precip/cold"
       },
       {
         "id": "event-2025-01-08-snow-melt",
@@ -373,7 +373,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2025-01-10 from -0.520 to -0.087 after 1 negative clear day(s)"
+        "description": "recovered on 2025-01-10 from -0.521 to -0.087 after 1 negative clear day(s)"
       },
       {
         "id": "event-2025-01-08-snow-or-coverage",
@@ -387,7 +387,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "1 clear day(s); min residual -0.520; snow/precip/cold"
+        "description": "1 clear day(s); min residual -0.521; snow/precip/cold"
       },
       {
         "id": "event-2025-01-23-snow-melt",
@@ -471,7 +471,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2025-12-15 from -0.340 to -0.001 after 2 negative clear day(s)"
+        "description": "recovered on 2025-12-15 from -0.336 to 0.002 after 2 negative clear day(s)"
       },
       {
         "id": "event-2025-12-04-snow-or-coverage",
@@ -485,7 +485,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "1 clear day(s); min residual -0.554; snow/precip/cold"
+        "description": "1 clear day(s); min residual -0.553; snow/precip/cold"
       },
       {
         "id": "event-2026-01-10-snow-melt",
@@ -527,7 +527,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2026-01-30 from -0.178 to 0.075 after 1 negative clear day(s)"
+        "description": "recovered on 2026-01-30 from -0.179 to 0.075 after 1 negative clear day(s)"
       },
       {
         "id": "event-2026-03-07-snow-melt",
@@ -597,7 +597,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "3 day(s); 10.4 kWh actual vs 76.0 kWh expected"
+        "description": "3 day(s); 10.4 kWh actual vs 76.1 kWh expected"
       },
       {
         "id": "event-2026-10-20-rain-or-recovery",
@@ -611,7 +611,21 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "recovered on 2026-10-27 from -0.161 to 0.092 after 1 negative clear day(s)"
+        "description": "recovered on 2026-10-27 from -0.162 to 0.092 after 1 negative clear day(s)"
+      },
+      {
+        "id": "event-2026-12-07-snow-melt",
+        "timestamp": "2026-12-07T12:00:00Z",
+        "timestamp_ns": "1796644800000000000",
+        "significance": 0.93,
+        "tags": [
+          "snow_melt",
+          "analysis-event"
+        ],
+        "type": "milestone",
+        "precision": 86400000000000,
+        "certainty": 1,
+        "description": "recovered on 2026-12-11 from -0.430 to -0.003 after 2 negative clear day(s)"
       },
       {
         "id": "event-2026-12-07-snow-or-coverage",
@@ -625,12 +639,12 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "1 clear day(s); min residual -0.511; snow/precip/cold"
+        "description": "2 clear day(s); min residual -0.510; snow/precip/cold"
       },
       {
         "id": "record-end",
-        "timestamp": "2026-12-08T12:00:00Z",
-        "timestamp_ns": "1796731200000000000",
+        "timestamp": "2026-12-21T12:00:00Z",
+        "timestamp_ns": "1797854400000000000",
         "significance": 0.4,
         "tags": [
           "coverage",
@@ -639,12 +653,12 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "Last day in the record: 2026-12-08"
+        "description": "Last day in the record: 2026-12-21"
       },
       {
         "id": "utility-window-end",
-        "timestamp": "2026-12-18T12:00:00Z",
-        "timestamp_ns": "1797595200000000000",
+        "timestamp": "2026-12-21T12:00:00Z",
+        "timestamp_ns": "1797854400000000000",
         "significance": 0.6,
         "tags": [
           "utility",
@@ -653,7 +667,7 @@
         "type": "milestone",
         "precision": 86400000000000,
         "certainty": 1,
-        "description": "Latest utility day: 2026-12-18"
+        "description": "Latest utility day: 2026-12-21"
       }
     ],
     "windows": {
@@ -671,20 +685,20 @@
     "granularity": "15 minutes, hourly, daily, monthly, yearly",
     "coverage": {
       "solar_production": {
-        "daily_rows": 1213,
-        "daily_with_analysis": 1213,
+        "daily_rows": 1226,
+        "daily_with_analysis": 1226,
         "analysis_production_mismatches": 0,
         "analysis_latest_day_excluded": false,
         "interval_files_are_sparse": "SolarEdge returns only intervals with production, so a day may hold far fewer than 96 fifteen-minute or 24 hourly rows.",
         "first_local": "2023-08-14",
-        "last_local": "2026-12-08"
+        "last_local": "2026-12-21"
       },
       "grid_usage": {
-        "daily_rows": 441,
+        "daily_rows": 450,
         "first_local": "2025-05-01",
-        "last_local": "2026-12-18"
+        "last_local": "2026-12-21"
       },
-      "joined_days": 1223
+      "joined_days": 1226
     },
     "system": {
       "peak_power_kwp": 7,

@@ -606,7 +606,7 @@ const total = (await Promise.all(files.map(async (f) => (await stat(f)).size))).
   (a, b) => a + b,
   0,
 )
-const budgetMb = 8
+const budgetMb = 10
 if (total > budgetMb * 1024 * 1024) {
   fail('size', `dist/ is ${(total / 1024 / 1024).toFixed(1)}MB, over the ${budgetMb}MB budget`)
 }

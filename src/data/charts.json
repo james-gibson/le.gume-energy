@@ -7,8 +7,8 @@
     "joined": "public/data/energy-daily-joined.csv"
   },
   "record": {
-    "exported_at_utc": "2026-12-22T04:03:13Z",
-    "exported_at_local": "2026-12-21T21:03:13-07:00",
+    "exported_at_utc": "2026-12-22T13:39:34Z",
+    "exported_at_local": "2026-12-22T06:39:34-07:00",
     "last_day": "2026-12-21",
     "age_days": 0,
     "state": "current"
@@ -2576,7 +2576,7 @@
       "production": 178.6,
       "self": 131.1,
       "export": 47.5,
-      "consumption": 553.8
+      "consumption": 559.1
     }
   ],
   "yearly": [
@@ -3078,7 +3078,7 @@
         "kwh": 8.27,
         "clear": false,
         "residual": -0.1228,
-        "draw": 9.6,
+        "draw": 14.97,
         "export": 1.15
       }
     ],
@@ -3595,13 +3595,13 @@
       },
       {
         "d": "2026-12-21",
-        "on": 0,
-        "off": 9.6
+        "on": 4.14,
+        "off": 10.83
       }
     ],
     "totals": {
-      "on": 162,
-      "off": 946.1
+      "on": 166.1,
+      "off": 947.3
     }
   },
   "pricing": {
@@ -3631,11 +3631,11 @@
       "from": "2026-10-15",
       "to": "2026-12-21",
       "days": 68,
-      "on": 162,
-      "off": 946.1,
-      "tou": 93.96,
-      "flat": 94.96,
-      "delta": -1
+      "on": 166.1,
+      "off": 947.3,
+      "tou": 94.79,
+      "flat": 95.42,
+      "delta": -0.63
     },
     "seasonal": [
       {
@@ -3703,8 +3703,8 @@
       }
     ],
     "storage": {
-      "winter_on_peak_kwh": 162,
-      "winter_saved_usd": 18.69,
+      "winter_on_peak_kwh": 166.1,
+      "winter_saved_usd": 19.17,
       "summer_on_peak_kwh": 520.6,
       "summer_saved_usd": 69.72
     }
@@ -5237,16 +5237,16 @@
       {
         "d": "2026-12-21",
         "self": 7.12,
-        "imported": 9.6,
-        "used": 16.72,
+        "imported": 14.97,
+        "used": 22.09,
         "exported": 1.15,
         "produced": 8.27
       }
     ],
     "totals": {
-      "used": 7627,
+      "used": 7632.3,
       "self": 4007.4,
-      "imported": 3619.6,
+      "imported": 3624.9,
       "exported": 814.4,
       "produced": 4821.8
     }
@@ -5255,9 +5255,9 @@
     {
       "window": "billed winter, 30 d",
       "days": 68,
-      "on": 162,
-      "total": 1108.1,
-      "share": 0.1462,
+      "on": 166.1,
+      "total": 1113.4,
+      "share": 0.1492,
       "threshold": 0.1541,
       "move_kwh": 0,
       "move_per_day": 0,
@@ -5598,20 +5598,20 @@
     {
       "w": "2026-12-21",
       "days": 1,
-      "on": 0,
-      "off": 9.6,
-      "share": 0,
-      "tou": 0.65,
-      "flat": 0.82,
-      "delta": -0.17,
+      "on": 4.1,
+      "off": 10.8,
+      "share": 0.2766,
+      "tou": 1.49,
+      "flat": 1.28,
+      "delta": 0.21,
       "source": "billed"
     }
   ],
   "paybackSummary": {
     "weeks": 29,
-    "above": 18,
-    "below": 11,
-    "sum": 14.54
+    "above": 19,
+    "below": 10,
+    "sum": 14.92
   },
   "eveningShift": {
     "window": {

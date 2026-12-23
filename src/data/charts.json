@@ -7,16 +7,16 @@
     "joined": "public/data/energy-daily-joined.csv"
   },
   "record": {
-    "exported_at_utc": "2026-12-22T13:39:34Z",
-    "exported_at_local": "2026-12-22T06:39:34-07:00",
-    "last_day": "2026-12-21",
+    "exported_at_utc": "2026-12-23T13:27:15Z",
+    "exported_at_local": "2026-12-23T06:27:15-07:00",
+    "last_day": "2026-12-22",
     "age_days": 0,
     "state": "current"
   },
   "summary": {
-    "days": 1226,
+    "days": 1227,
     "clear_days": 386,
-    "total_mwh": 27.37,
+    "total_mwh": 27.38,
     "best_day": {
       "d": "2024-05-08",
       "kwh": 44.479
@@ -186,7 +186,7 @@
     },
     {
       "m": "2026-12",
-      "kwh": 178.58
+      "kwh": 180.7
     }
   ],
   "residuals": [
@@ -2165,7 +2165,7 @@
   "diurnal": {
     "days": {
       "summer": 294,
-      "winter": 292
+      "winter": 293
     },
     "hours": [
       {
@@ -2206,52 +2206,52 @@
       {
         "h": 7,
         "summer": 1.182,
-        "winter": 0.144
+        "winter": 0.143
       },
       {
         "h": 8,
         "summer": 2.367,
-        "winter": 0.798
+        "winter": 0.795
       },
       {
         "h": 9,
         "summer": 3.329,
-        "winter": 1.419
+        "winter": 1.414
       },
       {
         "h": 10,
         "summer": 4.123,
-        "winter": 1.907
+        "winter": 1.901
       },
       {
         "h": 11,
         "summer": 4.591,
-        "winter": 2.3
+        "winter": 2.293
       },
       {
         "h": 12,
         "summer": 4.65,
-        "winter": 1.93
+        "winter": 1.924
       },
       {
         "h": 13,
         "summer": 4.137,
-        "winter": 1.325
+        "winter": 1.322
       },
       {
         "h": 14,
         "summer": 3.049,
-        "winter": 0.802
+        "winter": 0.8
       },
       {
         "h": 15,
         "summer": 1.906,
-        "winter": 0.433
+        "winter": 0.432
       },
       {
         "h": 16,
         "summer": 1.064,
-        "winter": 0.129
+        "winter": 0.128
       },
       {
         "h": 17,
@@ -2598,17 +2598,9 @@
     }
   ],
   "recent": {
-    "to": "2026-12-21",
+    "to": "2026-12-22",
     "days": 60,
     "series": [
-      {
-        "d": "2026-10-23",
-        "kwh": 18.54,
-        "clear": false,
-        "residual": 0.0207,
-        "draw": 8.28,
-        "export": 13.65
-      },
       {
         "d": "2026-10-24",
         "kwh": 14.2,
@@ -3077,9 +3069,17 @@
         "d": "2026-12-21",
         "kwh": 8.27,
         "clear": false,
-        "residual": -0.1228,
+        "residual": -0.123,
         "draw": 14.97,
         "export": 1.15
+      },
+      {
+        "d": "2026-12-22",
+        "kwh": 2.12,
+        "clear": false,
+        "residual": -0.3311,
+        "draw": null,
+        "export": null
       }
     ],
     "events": [
@@ -5870,34 +5870,34 @@
   ],
   "windows": {
     "last": {
-      "from": "2026-11-22",
-      "to": "2026-12-21",
+      "from": "2026-11-23",
+      "to": "2026-12-22",
       "days": 30,
       "clear": 8,
-      "mean_kwh": 9.61,
+      "mean_kwh": 9.19,
       "residual": -0.1113,
-      "self_ratio": 0.6781,
-      "export_share": 0.3836,
-      "grid_days": 30
+      "self_ratio": 0.6876,
+      "export_share": 0.3694,
+      "grid_days": 29
     },
     "previous": {
-      "from": "2026-10-23",
-      "to": "2026-11-21",
+      "from": "2026-10-24",
+      "to": "2026-11-22",
       "days": 30,
       "clear": 12,
-      "mean_kwh": 14.13,
+      "mean_kwh": 14,
       "residual": 0.0145,
-      "self_ratio": 0.3795,
-      "export_share": 0.6436,
+      "self_ratio": 0.3841,
+      "export_share": 0.6378,
       "grid_days": 30
     },
     "last_year": {
-      "from": "2025-11-22",
-      "to": "2025-12-21",
+      "from": "2025-11-23",
+      "to": "2025-12-22",
       "days": 30,
-      "clear": 5,
-      "mean_kwh": 8.73,
-      "residual": -0.112,
+      "clear": 4,
+      "mean_kwh": 8.66,
+      "residual": -0.1513,
       "self_ratio": null,
       "export_share": null,
       "grid_days": 0
